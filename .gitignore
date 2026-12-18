@@ -1,0 +1,21 @@
+# Local OEM source assets (do not publish Windows DTS binaries/configuration)
+/build/
+assets/oem-private/
+*.bin
+*.lic
+*.db
+*.dll
+*.exe
+*.sys
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

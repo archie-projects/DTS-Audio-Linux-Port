@@ -1,3 +1,79 @@
 # DTS Audio Linux Port
 
-Acer Nitro OEM speaker tuning for Linux. Initial repository bootstrap; full project files are being added in the next commit.
+Community tooling to reproduce the speaker equalisation subset of the Acer OEM DTS profile on Linux, using EasyEffects and PipeWire.
+
+**Reference hardware:** Acer Nitro ANV16S-71, Realtek ALC245 (10EC:0245), Acer subsystem 1025:1888. The included GPEQ presets were decoded from the matching Windows OEM package. The project owner reports that the Music preset sounds close to their previous Windows setup.
+
+> This is not the proprietary DTS engine for Linux and is not a complete DTS replacement. It recreates the decoded speaker GPEQ filter bank. DTS APOs, Windows DLLs, proprietary blobs and the DTS database are not included or run on Linux.
+
+## What works today
+
+- Seven 48 kHz OEM speaker GPEQ modes decoded to EasyEffects biquad/IIR filters.
+- EasyEffects presets for Music, Movie, Voice, Game 1–3 and Custom Audio.
+- User-local preset installation with backup and rollback.
+- Local extraction/decoding tools so owners can generate profiles from their own Windows installation.
+- Bluetooth output routing was observed switching automatically between the laptop speaker and realme Buds T310 at the PipeWire default-sink level.
+
+## Not complete yet
+
+- TBHDX bass enhancement, treble processing, MBHL multiband dynamics and CTC/spatial processing are not recreated.
+- DTS HPEQ/headphone binary is not decoded. The included Headphones Neutral file is only a neutral placeholder.
+- PipeWire routing changes do not prove EasyEffects automatically changes presets per device.
+- Wired 3.5 mm jack insert/remove detection and device-specific preset autoload still need testing.
+
+## Check hardware compatibility first
+
+```bash
+lspci -nnk | grep -A4 -i audio
+cat /proc/asound/card1/codec#0 | head -40
+```
+
+Confirm Realtek ALC245 and Acer subsystem 1025:1888. Do not assume the preset is appropriate for another Nitro model or subsystem ID.
+
+## Install the presets
+
+1. Install EasyEffects using your distribution's package manager.
+2. Clone this repository.
+3. From the repository root, run:
+
+   ```bash
+   bash install.sh --dry-run
+   bash install.sh
+   ```
+
+4. In EasyEffects, open Presets → Output and load Acer Nitro V16 - Music (DTS GPEQ extract).
+5. Compare at a moderate volume. Do not enable speaker correction on earbuds/headphones.
+
+The installer copies preset files only; it does not activate them, change the default audio device, modify WirePlumber or touch system files. Run bash uninstall.sh to undo the latest installation.
+
+## Regenerate from your own Windows partition
+
+The repository intentionally does not redistribute Windows driver packages, APO DLLs, .sys, license files, OEM calibration blobs or the headphone-tuning database.
+
+Mount your own Windows partition and extract the seven 48 kHz GPEQ files locally:
+
+```bash
+bash tools/extract-oem-assets.sh "/run/media/$USER/Windows"
+python tools/decode_gpeq.py --input-dir build/oem-assets --output-dir build/generated-presets
+```
+
+The build/ directory is git-ignored. Review generated presets before installing. Use --sample-rate 44100 only with matching 44.1 kHz files extracted from your own installation.
+
+## Useful docs
+
+- docs/REVERSE_ENGINEERING.md
+- docs/STATUS.md
+- docs/TESTING.md
+- PRESET-DATA-NOTICE.md
+- CONTRIBUTING.md
+- PUBLISHING.md
+
+## Safety and legal notes
+
+This is an independent community project, not affiliated with Acer, DTS, Realtek, Intel, PipeWire, WirePlumber or EasyEffects. OEM-derived numeric preset data may have separate rights from the original code; review the notice before redistributing generated preset data. DTS and Acer are trademarks of their respective owners.
+
+Never commit OEM driver packages, .dll, .sys, .lic, .db, or extracted private asset files. Diagnostics may contain device identifiers; review reports before sharing.
+
+## Repository
+
+https://github.com/archie-projects/DTS-Audio-Linux-Port
