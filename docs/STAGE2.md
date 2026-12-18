@@ -45,6 +45,10 @@ The installer only copies JSON presets. It does not activate them or modify Pipe
 bash uninstall.sh
 ```
 
+## CTC investigation notes
+
+The CTC blobs are not just blank placeholders: the local files contain 3DSB/META/RDEV/RCTC sections, speaker geometry metadata, and repeated six-float coefficient-shaped blocks in the 48 kHz RCTC section. We have not established which blocks belong to which channel or cross-channel path, so they are not yet suitable for an EasyEffects EQ or PipeWire filter-chain preset. See [the reverse-engineering notes](REVERSE_ENGINEERING.md).
+
 ## What remains proprietary or undecoded
 
 - The DTS HPEQ binary is not yet converted to verified Linux filters; no headphone correction is claimed.

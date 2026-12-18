@@ -22,7 +22,7 @@ Last updated: 2026-12-18
 - TBHDX, treble and MBHL are proprietary algorithms. Current EasyEffects profiles are explicitly approximations.
 - HPEQ headphone binary has not been decoded or verified; the headphone profile remains neutral placeholder only.
 - The offline database contains UUID-based tuning assets; there is no confirmed T310-specific headphone profile.
-- The CTC/spatial blobs have not been decoded into a verified processing graph. No attempt is made to bypass the OEM license/runtime.
+- The CTC container metadata and candidate coefficient records have been identified, but the channel/routing topology is not verified and no spatial processing graph is implemented. No attempt is made to bypass the OEM license/runtime.
 - The 3.5 mm jack was reported as off in the supplied route snapshot; a physical insert/remove test is still needed.
 - PipeWire route switching was observed, but EasyEffects device-specific preset auto-loading was not verified.
 - No custom GUI or Caelestia integration exists yet.

@@ -54,3 +54,13 @@ Treble, MBHL, CTC and HPEQ. Their UI parameters are not themselves a complete
 DSP specification. The project does not invent an implementation from the
 control values alone. Those features remain marked incomplete until their
 signal processing can be validated independently.
+
+## CTC container observations
+
+The local OEM CTC assets are 1,024-byte containers with recognizable `3DSB`, `META`, `RDEV` and `RCTC` records. Their META text includes speaker-geometry values. For the internal-speaker assets inspected, it reports left/right speaker-to-center distances of 16 cm, listening distance 80 cm and a 582 Hz parameter labelled `fc`. The external-speaker asset carries different geometry values.
+
+The RCTC region identifies a 48 kHz sample rate and contains eight repeated 24-byte blocks whose six little-endian float values have the shape of normalized biquad coefficient tuples. The record-to-channel/direction mapping and the full CTC routing topology are not documented by the files we have. These values must not be loaded as eight ordinary EQ sections: CTC can be cross-channel processing, and assigning the tuples to the wrong path would be incorrect.
+
+The HPEQ asset is much larger and contains repeated tables and opaque coefficient blocks. No verified mapping from those blocks to headphone EQ filters has been established. The offline tuning database is UUID-oriented; a specific realme Buds T310 match has not been established.
+
+The public repository therefore records these observations but does not include or redistribute the OEM blobs, DSEC licence, or headphone database.
