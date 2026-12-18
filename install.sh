@@ -2,16 +2,27 @@
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-PRESET_DIR="$ROOT/presets/output"
 STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_DIR="$STATE_HOME/nitro-audio"
 DRY_RUN=0
+PRESET_SET="standard"
 
-if [[ "${1:-}" == "--dry-run" ]]; then
-  DRY_RUN=1
-elif [[ $# -gt 0 ]]; then
-  echo "Usage: bash install.sh [--dry-run]" >&2
-  exit 2
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run) DRY_RUN=1 ;;
+    --experimental) PRESET_SET="experimental" ;;
+    *)
+      echo "Usage: bash install.sh [--dry-run] [--experimental]" >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+if [[ "$PRESET_SET" == "experimental" ]]; then
+  PRESET_DIR="$ROOT/presets/experimental/output"
+else
+  PRESET_DIR="$ROOT/presets/output"
 fi
 
 if [[ ! -d "$PRESET_DIR" ]] || ! compgen -G "$PRESET_DIR/*.json" >/dev/null; then
@@ -77,7 +88,7 @@ done < <(find "$PRESET_DIR" -maxdepth 1 -type f -name '*.json' -print0 | sort -z
 printf '%s\n' "$MANIFEST" > "$STATE_DIR/latest-install"
 
 echo
-echo "Installed preset files to: $TARGET"
+echo "Installed $PRESET_SET preset files to: $TARGET"
 echo "Previous files (if any) backed up to: $BACKUP_DIR"
 echo "No preset was activated and no audio/routing configuration was changed."
 echo "Rollback the latest install with: bash '$ROOT/uninstall.sh'"

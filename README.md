@@ -68,6 +68,22 @@ The build/ directory is git-ignored. Review generated presets before installing.
 - CONTRIBUTING.md
 - PUBLISHING.md
 
+
+## Stage 2: experimental DSP profiles
+
+The original Music XML also enables TBHDX bass enhancement, treble enhancement and MBHL multiband dynamics. Their control values are documented, but those are proprietary processing algorithms and cannot be translated one-to-one into EasyEffects controls.
+
+Two opt-in EasyEffects 8.3.3 profiles are provided under `presets/experimental/output/`: Stage 2A adds conservative Bass Enhancer and Exciter processing after the decoded GPEQ; Stage 2B adds a gentle three-region multiband-compressor experiment using the OEM 600 Hz and 4 kHz crossover points. These are listening experiments, **not exact TBHDX/MBHL ports**.
+
+Install only the experimental profiles (standard presets remain untouched) with:
+
+```bash
+bash install.sh --dry-run --experimental
+bash install.sh --experimental
+```
+
+Then load one experimental preset in EasyEffects Output. Test one at a time at moderate volume and compare against the existing Music GPEQ profile. The Stage 2B compressor is deliberately gentle; it does not copy OEM threshold/makeup values because those values are not directly equivalent between the two processors. See `docs/STAGE2.md` before use.
+
 ## Safety and legal notes
 
 This is an independent community project, not affiliated with Acer, DTS, Realtek, Intel, PipeWire, WirePlumber or EasyEffects. OEM-derived numeric preset data may have separate rights from the original code; review the notice before redistributing generated preset data. DTS and Acer are trademarks of their respective owners.
