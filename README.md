@@ -18,8 +18,8 @@ Community tooling to reproduce the speaker equalisation subset of the Acer OEM D
 
 - TBHDX bass enhancement, treble processing, MBHL multiband dynamics and CTC/spatial processing are not recreated.
 - DTS HPEQ/headphone binary is not decoded. The included Headphones Neutral file is only a neutral placeholder.
-- PipeWire routing changes do not prove EasyEffects automatically changes presets per device.
-- Wired 3.5 mm jack insert/remove detection and device-specific preset autoload still need testing.
+- EasyEffects device-specific autoload rules still need to be configured and tested on the reference laptop.
+- Wired 3.5 mm jack insert/remove detection still needs testing.
 
 ## Check hardware compatibility first
 
@@ -46,6 +46,12 @@ Confirm Realtek ALC245 and Acer subsystem 1025:1888. Do not assume the preset is
 
 The installer copies preset files only; it does not activate them, change the default audio device, modify WirePlumber or touch system files. Run bash uninstall.sh to undo the latest installation.
 
+## Stage 3: device-aware preset switching
+
+EasyEffects 8.x supports output-device autoload rules and a fallback profile. The recommended setup is to associate the Music GPEQ preset with the internal speaker route, the neutral headphone preset with the realme Buds T310, and use the neutral preset as the fallback for unknown outputs. This avoids applying laptop-speaker correction to headphones.
+
+Follow [docs/DEVICE_SWITCHING.md](docs/DEVICE_SWITCHING.md) to configure and test the rules. The repository installer deliberately does not write EasyEffects' autoload settings.
+
 ## Regenerate from your own Windows partition
 
 The repository intentionally does not redistribute Windows driver packages, APO DLLs, .sys, license files, OEM calibration blobs or the headphone-tuning database.
@@ -64,10 +70,11 @@ The build/ directory is git-ignored. Review generated presets before installing.
 - docs/REVERSE_ENGINEERING.md
 - docs/STATUS.md
 - docs/TESTING.md
+- docs/STAGE2.md
+- docs/DEVICE_SWITCHING.md
 - PRESET-DATA-NOTICE.md
 - CONTRIBUTING.md
 - PUBLISHING.md
-
 
 ## Stage 2: experimental DSP profiles
 
