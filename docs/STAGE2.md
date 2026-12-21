@@ -22,6 +22,18 @@ The profile keeps the decoded Music GPEQ and adds:
 
 The Bass Enhancer works by generating harmonics in a chosen region; it does not recreate the DTS TBHDX algorithm or reproduce the physical low-frequency fundamentals of the laptop speakers. The Exciter also generates harmonics and is not the same as the OEM Treble stage.
 
+## Experimental profile C: gentle bass-only refinement
+
+File: `presets/experimental/output/EXPERIMENTAL - Acer Nitro V16 - Stage 2C Gentle Bass Only.json`
+
+This third listening experiment was added after the first two were reported as less satisfactory than the original Music GPEQ. It keeps the original seven-band GPEQ unchanged and adds only EasyEffects Bass Enhancer:
+- Input gain: 0 dB (unlike Stage 2A's -2 dB input trim).
+- Amount: 2 dB.
+- Scope: 100 Hz; floor: 50 Hz.
+- No Exciter and no compressor.
+
+The intent is to test a small amount of bass-harmonic enhancement without introducing treble excitation or multiband compression. It is still an approximation, not a recreation of TBHDX. The 0 dB input setting avoids deliberately attenuating the signal before the effect, but the plugin can still change perceived loudness and may create distortion on small speakers. Compare at the same playback-volume setting and stop if the sound becomes strained.
+
 ## Experimental profile B: multiband dynamics
 
 File: `presets/experimental/output/EXPERIMENTAL - Acer Nitro V16 - Stage 2B Multiband Dynamics.json`
@@ -37,7 +49,7 @@ bash install.sh --dry-run --experimental
 bash install.sh --experimental
 ```
 
-Open EasyEffects → Presets → Output and load one experimental preset at a time. First compare Stage 2A against the standard Music GPEQ preset; then compare Stage 2B. Do not load both experimental profiles together. Keep the playback volume moderate and stop immediately if you hear distortion, crackling or harshness.
+Open EasyEffects → Presets → Output and load one experimental preset at a time. Compare Stage 2A, Stage 2B and Stage 2C individually against the standard Music GPEQ preset. Do not load experimental profiles together. Since the first two experiments were not preferred in the initial listening test, Stage 2C is the next profile to evaluate; the original Music GPEQ remains the reference and fallback. Keep the playback volume moderate and stop immediately if you hear distortion, crackling or harshness.
 
 The installer only copies JSON presets. It does not activate them or modify PipeWire/WirePlumber routing. Roll back the latest install with:
 
