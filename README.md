@@ -80,7 +80,7 @@ The build/ directory is git-ignored. Review generated presets before installing.
 
 The original Music XML also enables TBHDX bass enhancement, treble enhancement and MBHL multiband dynamics. Their control values are documented, but those are proprietary processing algorithms and cannot be translated one-to-one into EasyEffects controls.
 
-Two opt-in EasyEffects 8.3.3 profiles are provided under `presets/experimental/output/`: Stage 2A adds conservative Bass Enhancer and Exciter processing after the decoded GPEQ; Stage 2B adds a gentle three-region multiband-compressor experiment using the OEM 600 Hz and 4 kHz crossover points. These are listening experiments, **not exact TBHDX/MBHL ports**.
+Three opt-in EasyEffects 8.3.3 profiles are provided under `presets/experimental/output/`: Stage 2A adds Bass Enhancer and Exciter processing; Stage 2B adds a gentle three-region multiband-compressor experiment using the OEM 600 Hz and 4 kHz crossover points; Stage 2C keeps the original GPEQ and adds only a gentler Bass Enhancer setting, with no input trim, Exciter or compressor. These are listening experiments, **not exact TBHDX/MBHL ports**.
 
 Install only the experimental profiles (standard presets remain untouched) with:
 
